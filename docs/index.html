@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.A.R.V.I.S. v3.0 — Download AI Desktop Assistant</title>
+  <style>
+    :root {
+      --bg: #050912;
+      --panel: #0d1629;
+      --card: #13203b;
+      --cyan: #22d3ee;
+      --blue: #38bdf8;
+      --green: #10b981;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(34, 211, 238, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #0d213f 0%, var(--bg) 62%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero {
+      text-align: center;
+      padding: 46px 24px 40px;
+      background: linear-gradient(160deg, rgba(13, 22, 41, 0.92), rgba(7, 11, 20, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 40px rgba(34, 211, 238, 0.08);
+    }
+    .orb {
+      width: 96px; height: 96px; margin: 0 auto 20px; border-radius: 50%;
+      border: 3px solid var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 26px rgba(34, 211, 238, 0.45), inset 0 0 20px rgba(56, 189, 248, 0.35);
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+    .orb-core {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: radial-gradient(circle, #e0f2fe 0%, var(--cyan) 65%, #0284c7 100%);
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 26px rgba(34, 211, 238, 0.42); }
+      50% { transform: scale(1.04); box-shadow: 0 0 42px rgba(34, 211, 238, 0.72); }
+    }
+    .pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.4px;
+      background: rgba(16, 185, 129, 0.14); color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: 1px; margin-bottom: 12px; color: #f8fafc; }
+    .sub { max-width: 700px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #04101f; box-shadow: 0 10px 28px rgba(34, 211, 238, 0.32);
+    }
+    .btn-secondary {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+    }
+    .meta { margin-top: 16px; font-size: 0.88rem; color: var(--muted); }
+    .section-title { margin: 40px 0 16px; font-size: 1.35rem; color: var(--cyan); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px; padding: 18px;
+    }
+    .card h3 { font-size: 1.02rem; margin-bottom: 6px; color: #f1f5f9; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    .steps {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; display: grid; gap: 12px;
+    }
+    .step { display: flex; gap: 12px; align-items: flex-start; }
+    .num {
+      min-width: 28px; height: 28px; border-radius: 8px;
+      background: rgba(34, 211, 238, 0.16); color: var(--cyan);
+      font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    code {
+      background: #060b16; color: #7dd3fc; padding: 2px 7px;
+      border-radius: 6px; font-family: Consolas, monospace; font-size: 0.9em;
+    }
+    footer { text-align: center; margin-top: 44px; color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="orb"><div class="orb-core"></div></div>
+      <div class="pill">Single-File ZIP Download &bull; ~6 MB (Well Under 25 MB Limit)</div>
+      <h1>J.A.R.V.I.S. AI v3.0</h1>
+      <p class="sub">
+        Holographic Talking-Body AI Assistant for Windows with 10 Voice Personas, Multi-AI Brain
+        (Gemini, OpenAI, Groq, Claude, Ollama), Autonomous Multi-Step Planning, Full System Control,
+        and 1-Hand &amp; 2-Hand MediaPipe Finger Tracking.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/kshitijmaurya209-cloud/J.A.R.V.I.S/archive/refs/heads/main.zip">
+          &#11015; Download J.A.R.V.I.S (.ZIP &bull; ~6 MB)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/kshitijmaurya209-cloud/J.A.R.V.I.S" target="_blank" rel="noopener">
+          View Source on GitHub
+        </a>
+      </div>
+      <p class="meta">Windows 10 / 11 &bull; Requires Python 3.10+ &bull; Clean Auto-Setup via <code>run_jarvis.bat</code></p>
+    </section>
+
+    <h2 class="section-title">How to Install After Downloading</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div><strong>Extract the single ZIP file</strong> anywhere on your Windows PC (for example, Desktop or Documents).</div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>Double-click <code>run_jarvis.bat</code> — it automatically creates <code>.venv</code>, installs <code>requirements.txt</code>, and prepares <code>.env</code> on first launch.</div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>Add your AI key inside <code>.env</code> (such as <code>GEMINI_API_KEY</code>) or click <strong>Configure New AI Key</strong> inside Jarvis's <strong>Voice &amp; AI</strong> tab.</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Core Capabilities</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Talking Hologram &amp; Mini-Orb</h3>
+        <p>Animated Arc Reactor body with live lip-sync, 16-bar microphone equalizer, 5 dashboard tabs, and floating Mini-Orb mode (<code>Ctrl+Alt+M</code>).</p>
+      </div>
+      <div class="card">
+        <h3>Autonomous Agent Planner</h3>
+        <p>Executes multi-step tasks sequentially with live progress banners while protecting destructive commands with <code>high_risk_only</code> permissions.</p>
+      </div>
+      <div class="card">
+        <h3>Hand &amp; Finger Tracking</h3>
+        <p>Point to aim, quick-pinch to click/double-click, drag windows across monitors, and pinch with two hands to resize apps live.</p>
+      </div>
+      <div class="card">
+        <h3>Voice Studio &amp; Mic Selector</h3>
+        <p>Switch offline SAPI5 &amp; Neural HD voices, adjust speed/pitch/volume, switch input microphones cleanly, and monitor live mic signal.</p>
+      </div>
+    </div>
+
+    <footer>
+      Open-source project by <a href="https://github.com/kshitijmaurya209-cloud/J.A.R.V.I.S" target="_blank" rel="noopener">kshitijmaurya209-cloud/J.A.R.V.I.S</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -66,6 +66,16 @@ copy .env.example .env
 - `list mics`, `use mic realtek` / `use mic plantronics`, `test mic`, `set mic sensitivity 1.5`
 - `mini mode` / `full mode`, `proactive alerts off` / `on`
 
+## Download Single-File Package (< 25 MB) & Website
+
+- **Direct Single-File ZIP Download (~6 MB, under 25 MB limit)**: Download from GitHub (`https://github.com/kshitijmaurya209-cloud/J.A.R.V.I.S/archive/refs/heads/main.zip`) or build locally for any 25 MB-capped file host:
+  ```powershell
+  .\.venv\Scripts\python.exe scripts\build_single_file.py
+  # Outputs dist\J.A.R.V.I.S-v3.0.zip (~6 MB)
+  ```
+- **Download Webpage (`docs/index.html`)**: Enable **GitHub Pages** (`Settings -> Pages -> Branch: main -> Folder: /docs`) or host `docs/index.html` anywhere to give visitors a one-click download page.
+- After extracting the ZIP on Windows, double-click **`run_jarvis.bat`** to auto-install dependencies and launch Jarvis.
+
 ## Running Tests
 
 ```powershell
